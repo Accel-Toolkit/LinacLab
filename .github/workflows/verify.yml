@@ -15,23 +15,41 @@ concurrency:
 
 jobs:
   verify:
-    name: macOS · Qt 6
-    runs-on: macos-15
+    name: ${{ matrix.platform }} · Qt 6
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macOS
+            image: macos-15
+            executable: build/LinacLab.app/Contents/MacOS/LinacLab
+          - platform: Linux
+            image: ubuntu-26.04
+            executable: build/LinacLab
+    runs-on: ${{ matrix.image }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install Qt
-        run: brew install qtbase qtsvg
-
-      - name: Configure and build
+      - name: Install Qt and configure on macOS
+        if: runner.os == 'macOS'
         run: |
+          brew install qtbase qtsvg
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_PREFIX_PATH="$(brew --prefix)" \
             -DQt6Svg_DIR="$(brew --prefix qtsvg)/lib/cmake/Qt6Svg"
-          cmake --build build --parallel 3
+
+      - name: Install Qt and configure on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qt6-base-dev qt6-svg-dev qt6-qpa-plugins fonts-dejavu-core
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --parallel 3
 
       - name: Run solver, file and desktop tests
         run: ctest --test-dir build --output-on-failure --no-tests=error
@@ -47,7 +65,7 @@ jobs:
       - name: Reproduce the first linac optimization
         run: |
           lesson=lessons/first-linac
-          build/LinacLab.app/Contents/MacOS/LinacLab --scan \
+          "${{ matrix.executable }}" --scan \
             "$lesson/First proton linac.json" "$lesson/grid.json" build/winner.json
           jq -e '
             (.energy_mev > 29.999999 and .energy_mev < 30.000001) and
