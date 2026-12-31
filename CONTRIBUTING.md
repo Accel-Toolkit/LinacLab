@@ -10,6 +10,8 @@ Begin with the [build instructions](README.md#build-from-source) and run CTest b
 | `ui/` | Qt widgets, charts, background workers and desktop checks |
 | `resources/examples/` | Built-in projects and regression inputs |
 | `examples/Orion/` | Synthetic axial fields, a C++ generator and two reproducible searches |
+| `docs/manual/` | Desktop controls, equations, parameter and file references |
+| `docs/offline/` | [Optional offline manual builder](docs/offline/README.md) |
 | `tests/` | C++ regression suites for synthesis, optics, scans and file exchange |
 | `lessons/first-linac/` | A four-case optimization that runs in continuous integration |
 

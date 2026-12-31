@@ -6,7 +6,7 @@
   <a href="https://github.com/Accel-Toolkit/LinacLab/releases/tag/v0.8.0"><strong>Get the 0.8.0 preview</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/Accel-Toolkit/LinacLab/releases/download/v0.8.0/LinacLab-first-design.mp4"><strong>Watch the tutorial</strong></a> &nbsp; · &nbsp;
   <a href="lessons/first-linac/README.md">First design</a> &nbsp; · &nbsp;
-  <a href="GUIDE.md">Desktop guide</a> &nbsp; · &nbsp;
+  <a href="docs/manual/README.md"><strong>User manual</strong></a> &nbsp; · &nbsp;
   <a href="VALIDATION.md">Verification</a> &nbsp; · &nbsp;
   <a href="#license">GPLv3+</a>
 </p>
@@ -17,9 +17,15 @@
 
 *The [Orion study](examples/Orion/README.md) follows a proton beam from 10 to 174 MeV. A search across 150 layouts reduced the cavity count from 76 to 70 and the modeled length from 54.206 to 49.553 m. Select any row in the schematic to inspect that section.*
 
+## User and reference manual
+
+[**Read online**](docs/manual/README.md) &nbsp; · &nbsp; [Download the searchable offline manual](https://github.com/Accel-Toolkit/LinacLab/releases/download/v0.8.0/LinacLab-Manual.html) &nbsp; · &nbsp; [Quick desktop guide](GUIDE.md)
+
+Find [beam and section settings](docs/manual/beam-and-lattice.md), [RF limits and calibration](docs/manual/rf.md), [optimization parameters](docs/manual/optimization.md#parameter-reference), [plots and tables](docs/manual/results.md) and [file exchange](docs/manual/files.md). Coming from GenLinWin? Start with the [topic comparison and conversion limits](docs/manual/comparison.md).
+
 ## Get a first result
 
-1. **Install.** Download the [Apple Silicon app](https://github.com/Accel-Toolkit/LinacLab/releases/download/v0.8.0/LinacLab-macOS-arm64.zip), extract the ZIP and open **LinacLab.app**. This build targets **macOS 27.2 or later** and uses a local ad hoc signature. It is unnotarized. For a local build, see [Build from source](#build-from-source).
+1. **Install.** [Compile from source](docs/manual/desktop.md#choose-a-build) or download the [Apple Silicon app](https://github.com/Accel-Toolkit/LinacLab/releases/download/v0.8.0/LinacLab-macOS-arm64.zip), extract the ZIP and open **LinacLab.app**. This build targets **macOS 27.2 or later** and uses a local ad hoc signature. It is unnotarized.
 2. **Create your first project.** Click **New project**. The form opens with **0 sections**. Follow the [field-by-field instructions](lessons/first-linac/README.md) to define a proton beam, add a two-cell cavity, place a doublet and set the RF limits. Save the project and click **Run design**. Expect **30 MeV**, **16 cavities** and **13.082 m**.
 3. **Explore.** Under **Results**, choose **Phase advance** to compare degrees per period and per metre. Open **Data tables** to inspect the underlying values. **Checks** lists warnings and model notes.
 
@@ -127,7 +133,7 @@ ctest --test-dir build --output-on-failure
 open build/LinacLab.app
 ```
 
-[GitHub Actions](https://github.com/Accel-Toolkit/LinacLab/actions/workflows/verify.yml) builds the Mac application, runs four test suites, regenerates the Orion examples and checks the tutorial winner. [Windows build instructions](Windows.md) are included for developers. Windows packaging remains unverified.
+[GitHub Actions](https://github.com/Accel-Toolkit/LinacLab/actions/workflows/verify.yml) checks macOS and [Linux source builds](docs/manual/desktop.md#linux), four test suites, the generated Orion examples and the tutorial winner. [Windows build instructions](Windows.md) are included for developers. Windows packaging remains unverified.
 
 ## Project resources
 

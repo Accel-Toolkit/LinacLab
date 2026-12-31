@@ -2,6 +2,8 @@
 
 A native C++17 and Qt 6 desktop application for independently phased linacs. All calculations run locally. The GUI, solver, optimizers, image and data exports, and batch interface are compiled together. No Python, server or browser is required.
 
+[Full user and reference manual](docs/manual/README.md) · [Plot index](docs/manual/results.md#plot-reference) · [Command-line reference](docs/manual/files.md#command-line-reference)
+
 ## Create your first design
 
 Open **LinacLab.app** on Apple Silicon. The supplied build targets macOS 27.2 or later to match its bundled libraries. It uses a local ad hoc signature. It has no Developer ID signature or Apple notarization. macOS may flag downloaded copies. Build from the included source when a different platform or distribution channel is required.
