@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Proton demonstrator",
+  "beam": {"mass_mev": 938.27208816, "charge": 1, "current_ma": 5, "energy_mev": 10},
+  "substeps": 1,
+  "sections": [
+    {"name": "Low beta", "target_mev": 26, "frequency_mhz": 162.5, "beta_g": 0.12, "gradient_mv_m": 5, "radius_m": 0.02, "phase_start_deg": -32, "phase_end_deg": -22, "phase_step_deg": 2, "cavities": 2, "modules": 1, "gap_m": 0.08, "tail_m": 0.10, "scale": 1, "advance_limit_deg": 85, "power_limit_kw": 15, "mode": "auto"},
+    {"name": "Medium beta", "target_mev": 55, "frequency_mhz": 325, "beta_g": 0.21, "gradient_mv_m": 7, "radius_m": 0.02, "phase_start_deg": -30, "phase_end_deg": -20, "phase_step_deg": 1, "cavities": 3, "modules": 1, "gap_m": 0.08, "tail_m": 0.10, "scale": 1, "advance_limit_deg": 85, "power_limit_kw": 15, "mode": "auto"}
+  ]
+}

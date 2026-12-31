@@ -1,0 +1,25 @@
+{
+    "axes": {
+        "2.cavities": [
+            1,
+            2,
+            3
+        ],
+        "4.cavities": [
+            2,
+            3,
+            4
+        ],
+        "5.cavities": [
+            3,
+            4,
+            5
+        ]
+    },
+    "objective": "length",
+    "order": [
+        "2.cavities",
+        "4.cavities",
+        "5.cavities"
+    ]
+}

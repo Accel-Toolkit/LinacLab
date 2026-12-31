@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "name": "Three-family structure search",
+  "beam": {
+    "mass_mev": 938.27208816,
+    "charge": 1,
+    "current_ma": 5,
+    "energy_mev": 10
+  },
+  "substeps": 1,
+  "sections": [
+    {
+      "name": "Family 1",
+      "target_mev": 14,
+      "frequency_mhz": 162.5,
+      "beta_g": 0.13,
+      "gradient_mv_m": 5,
+      "radius_m": 0.02,
+      "phase_start_deg": -26,
+      "phase_end_deg": -20,
+      "phase_step_deg": 2,
+      "cavities": 1,
+      "modules": 1,
+      "gap_m": 0.08,
+      "tail_m": 0.1,
+      "scale": 1,
+      "advance_limit_deg": 85,
+      "power_limit_kw": 15,
+      "mode": "auto",
+      "finish": "trim",
+      "rf": {
+        "rq_ohm": 100,
+        "ql_mode": "scan",
+        "ql_min": 100000.0,
+        "ql_max": 10000000.0,
+        "ql_steps": 21,
+        "peak_ratio": 2.2,
+        "surface_limit_mv_m": 17
+      }
+    },
+    {
+      "name": "Family 2",
+      "target_mev": 19,
+      "frequency_mhz": 325,
+      "beta_g": 0.17,
+      "gradient_mv_m": 7,
+      "radius_m": 0.02,
+      "phase_start_deg": -26,
+      "phase_end_deg": -20,
+      "phase_step_deg": 1,
+      "cavities": 2,
+      "modules": 1,
+      "gap_m": 0.08,
+      "tail_m": 0.1,
+      "scale": 1,
+      "advance_limit_deg": 85,
+      "power_limit_kw": 15,
+      "mode": "auto",
+      "finish": "trim",
+      "rf": {
+        "rq_ohm": 100,
+        "ql_mode": "scan",
+        "ql_min": 100000.0,
+        "ql_max": 10000000.0,
+        "ql_steps": 21,
+        "peak_ratio": 2.2,
+        "surface_limit_mv_m": 17
+      }
+    },
+    {
+      "name": "Family 3",
+      "target_mev": 24,
+      "frequency_mhz": 325,
+      "beta_g": 0.2,
+      "gradient_mv_m": 7,
+      "radius_m": 0.02,
+      "phase_start_deg": -26,
+      "phase_end_deg": -20,
+      "phase_step_deg": 1,
+      "cavities": 2,
+      "modules": 1,
+      "gap_m": 0.08,
+      "tail_m": 0.1,
+      "scale": 1,
+      "advance_limit_deg": 85,
+      "power_limit_kw": 15,
+      "mode": "auto",
+      "finish": "trim",
+      "rf": {
+        "rq_ohm": 100,
+        "ql_mode": "scan",
+        "ql_min": 100000.0,
+        "ql_max": 10000000.0,
+        "ql_steps": 21,
+        "peak_ratio": 2.2,
+        "surface_limit_mv_m": 17
+      }
+    }
+  ],
+  "optics": {}
+}

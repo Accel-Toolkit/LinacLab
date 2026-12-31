@@ -1,0 +1,57 @@
+name: Verify LinacLab
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: macOS · Qt 6
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Qt
+        run: brew install qtbase qtsvg
+
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$(brew --prefix)" \
+            -DQt6Svg_DIR="$(brew --prefix qtsvg)/lib/cmake/Qt6Svg"
+          cmake --build build --parallel 3
+
+      - name: Run solver, file and desktop tests
+        run: ctest --test-dir build --output-on-failure --no-tests=error
+
+      - name: Verify synthetic examples and field provenance
+        run: |
+          cmake --build build --parallel 3 --target orion_example
+          build/orion_example --check examples/Orion
+          for project in resources/examples/*.json lessons/first-linac/*.json; do
+            jq -e '[.. | objects | select(has("map"))] | length == 0' "$project" >/dev/null
+          done
+
+      - name: Reproduce the first linac optimization
+        run: |
+          lesson=lessons/first-linac
+          build/LinacLab.app/Contents/MacOS/LinacLab --scan \
+            "$lesson/First proton linac.json" "$lesson/grid.json" build/winner.json
+          jq -e '
+            (.energy_mev > 29.999999 and .energy_mev < 30.000001) and
+            (.candidates | length == 4) and
+            (.cavities | length == 18) and
+            (.periods | length == 6)
+          ' build/winner.json

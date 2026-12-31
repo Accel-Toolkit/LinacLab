@@ -1,0 +1,47 @@
+{
+  "objective": "length",
+  "order": [
+    "1.beta_g",
+    "2.beta_g",
+    "3.beta_g",
+    "1.cavities",
+    "2.cavities",
+    "3.cavities",
+    "1.target_mev",
+    "2.target_mev"
+  ],
+  "axes": {
+    "1.beta_g": [
+      0.13,
+      0.15
+    ],
+    "2.beta_g": [
+      0.16,
+      0.18
+    ],
+    "3.beta_g": [
+      0.19,
+      0.21
+    ],
+    "1.cavities": [
+      1,
+      2
+    ],
+    "2.cavities": [
+      1,
+      2
+    ],
+    "3.cavities": [
+      1,
+      2
+    ],
+    "1.target_mev": [
+      14,
+      15
+    ],
+    "2.target_mev": [
+      19,
+      20
+    ]
+  }
+}

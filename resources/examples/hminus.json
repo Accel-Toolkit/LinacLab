@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "H⁻ fixed-field study",
+  "beam": {
+    "mass_mev": 939.2943081,
+    "charge": -1,
+    "current_ma": 10,
+    "energy_mev": 50
+  },
+  "substeps": 1,
+  "sections": [
+    {
+      "name": "Two-gap family",
+      "target_mev": 80,
+      "frequency_mhz": 325,
+      "beta_g": 0.25,
+      "gradient_mv_m": 8,
+      "radius_m": 0.02,
+      "phase_start_deg": -32,
+      "phase_end_deg": -22,
+      "phase_step_deg": 2,
+      "cavities": 2,
+      "modules": 1,
+      "gap_m": 0.08,
+      "tail_m": 0.1,
+      "scale": 0.85,
+      "advance_limit_deg": 85,
+      "power_limit_kw": 40,
+      "mode": "fixed"
+    }
+  ]
+}

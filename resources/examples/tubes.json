@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Asymmetric three-gap cavity",
+  "beam": {
+    "mass_mev": 938.27208816,
+    "charge": 1,
+    "current_ma": 5,
+    "energy_mev": 10
+  },
+  "substeps": 2,
+  "sections": [
+    {
+      "name": "Low beta",
+      "target_mev": 13,
+      "frequency_mhz": 162.5,
+      "beta_g": 0.15,
+      "gradient_mv_m": 5,
+      "radius_m": 0.02,
+      "phase_start_deg": -32,
+      "phase_end_deg": -22,
+      "phase_step_deg": 2,
+      "cavities": 2,
+      "modules": 1,
+      "gap_m": 0.08,
+      "tail_m": 0.1,
+      "scale": 0.28,
+      "advance_limit_deg": 85,
+      "power_limit_kw": 15,
+      "mode": "fixed",
+      "cells": 3,
+      "period_count": 3,
+      "tube_profile": {
+        "input_radius_m": 0.015,
+        "central_radius_m": 0.02,
+        "output_radius_m": 0.024,
+        "input_fraction": 0.18,
+        "central_fraction": 0.12,
+        "output_fraction": 0.08
+      }
+    }
+  ],
+  "optics": {}
+}

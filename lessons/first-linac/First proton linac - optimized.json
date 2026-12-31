@@ -1,0 +1,56 @@
+{
+    "beam": {
+        "charge": 1,
+        "current_ma": 5,
+        "energy_mev": 10,
+        "mass_mev": 938.27208816
+    },
+    "name": "First proton linac",
+    "optics": {
+        "emit_x": 0.2,
+        "emit_y": 0.2,
+        "initial": "matched",
+        "n_sigma": 4
+    },
+    "phase_model": "work",
+    "sections": [
+        {
+            "advance_limit_deg": 85,
+            "beta_g": 0.12,
+            "cavities": 3,
+            "cells": 2,
+            "end_gap_m": 0.075,
+            "finish": "trim",
+            "focusing": {
+                "aperture_m": 0.03,
+                "kind": "doublet",
+                "length_m": 0.2,
+                "max_gradient_tm": 80,
+                "mode": "match",
+                "spacing_m": 0.1,
+                "target_deg": 50
+            },
+            "frequency_mhz": 162.5,
+            "gap_m": 0.08,
+            "gradient_mv_m": 5,
+            "in_module": false,
+            "mode": "auto",
+            "mode_rf": "pi",
+            "modules": 1,
+            "name": "Injector",
+            "phase_end_deg": -22,
+            "phase_law": "ramp",
+            "phase_start_deg": -32,
+            "phase_step_deg": 2,
+            "power_limit_kw": 15,
+            "radius_m": 0.02,
+            "scale": 1,
+            "tail_m": 0.1,
+            "target_mev": 30,
+            "tube_fraction": 0,
+            "warm_gap_m": 0.15
+        }
+    ],
+    "substeps": 1,
+    "version": 1
+}

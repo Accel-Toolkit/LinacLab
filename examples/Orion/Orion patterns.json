@@ -1,0 +1,34 @@
+{
+    "axes": {
+        "2.cavity_pattern": [
+            "2",
+            "2-3-3-3-3-3",
+            "2-3-3",
+            "3-3-3-2-3-3",
+            "3"
+        ],
+        "3.cavity_pattern": [
+            "1-2-1",
+            "1-1-2",
+            "2-1-1"
+        ],
+        "4.cavity_pattern": [
+            "3",
+            "3-3-3-3-3-2",
+            "3-3-3-3-2-2",
+            "4",
+            "4-4-4-4-1"
+        ],
+        "5.cavities": [
+            3,
+            4
+        ]
+    },
+    "objective": "cavities",
+    "order": [
+        "2.cavity_pattern",
+        "3.cavity_pattern",
+        "4.cavity_pattern",
+        "5.cavities"
+    ]
+}

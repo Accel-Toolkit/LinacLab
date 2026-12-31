@@ -1,0 +1,25 @@
+dist/
+build*/
+release/
+out-windows/
+.DS_Store
+CMakeUserPresets.json
+*.user
+*.app/
+*.zip
+*.mp4
+*.mov
+*.aiff
+*.wav
+.env
+.env.*
+.idea/
+.vscode/
+
+# Keep imported data, local work and exported designs outside Git.
+private/
+local-projects/
+*.edz
+*.EDZ
+*.dat
+*.pdf

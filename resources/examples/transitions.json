@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "name": "RF and section transitions",
+  "beam": {
+    "mass_mev": 938.27208816,
+    "charge": 1,
+    "current_ma": 5,
+    "energy_mev": 10
+  },
+  "substeps": 1,
+  "sections": [
+    {
+      "name": "Low beta",
+      "target_mev": 26,
+      "frequency_mhz": 162.5,
+      "beta_g": 0.12,
+      "gradient_mv_m": 5,
+      "radius_m": 0.02,
+      "phase_start_deg": -32,
+      "phase_end_deg": -22,
+      "phase_step_deg": 2,
+      "cavities": 2,
+      "modules": 1,
+      "gap_m": 0.08,
+      "tail_m": 0.1,
+      "scale": 1,
+      "advance_limit_deg": 85,
+      "power_limit_kw": 15,
+      "mode": "auto",
+      "phase_law": "acceptance",
+      "acceptance_pct": 90,
+      "phase_max_deg": -18,
+      "rf": {
+        "peak_ratio": 2.5,
+        "surface_limit_mv_m": 17,
+        "rq_ohm": 100,
+        "ql_mode": "scan",
+        "ql_min": 100000.0,
+        "ql_max": 10000000.0,
+        "ql_steps": 41,
+        "detune_hz": 25,
+        "forward_limit_kw": 15,
+        "reflected_limit_kw": 3
+      }
+    },
+    {
+      "name": "Medium beta",
+      "target_mev": 55,
+      "frequency_mhz": 325,
+      "beta_g": 0.21,
+      "gradient_mv_m": 7,
+      "radius_m": 0.02,
+      "phase_start_deg": -30,
+      "phase_end_deg": -20,
+      "phase_step_deg": 1,
+      "cavities": 3,
+      "modules": 1,
+      "gap_m": 0.08,
+      "tail_m": 0.1,
+      "scale": 1,
+      "advance_limit_deg": 85,
+      "power_limit_kw": 15,
+      "mode": "auto",
+      "phase_continuity": true,
+      "advance_continuity": true,
+      "continuity_policy": "warn",
+      "rf": {
+        "peak_ratio": 2.5,
+        "surface_limit_mv_m": 17,
+        "rq_ohm": 100,
+        "ql_mode": "scan",
+        "ql_min": 100000.0,
+        "ql_max": 10000000.0,
+        "ql_steps": 41,
+        "detune_hz": 25,
+        "forward_limit_kw": 15,
+        "reflected_limit_kw": 3
+      }
+    }
+  ],
+  "optics": {}
+}

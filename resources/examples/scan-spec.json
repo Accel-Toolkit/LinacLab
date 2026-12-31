@@ -1,0 +1,7 @@
+{
+  "objective": "length",
+  "axes": {
+    "1.kind": ["doublet", "triplet", "fodo", "solenoid"],
+    "2.kind": ["doublet", "triplet", "fodo", "solenoid"]
+  }
+}
