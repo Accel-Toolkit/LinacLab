@@ -41,12 +41,24 @@ jobs:
             -DCMAKE_PREFIX_PATH="$(brew --prefix)" \
             -DQt6Svg_DIR="$(brew --prefix qtsvg)/lib/cmake/Qt6Svg"
 
-      - name: Install Qt and configure on Linux
+      - name: Refresh Ubuntu package index
         if: runner.os == 'Linux'
+        timeout-minutes: 3
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends qt6-base-dev qt6-svg-dev qt6-qpa-plugins fonts-dejavu-core
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 \
+            -o Acquire::ForceIPv4=true update
+
+      - name: Install Qt on Linux
+        if: runner.os == 'Linux'
+        timeout-minutes: 5
+        run: |
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=1 \
+            -o Acquire::http::Timeout=20 -o Acquire::ForceIPv4=true \
+            install -y --no-install-recommends qt6-base-dev qt6-svg-dev qt6-qpa-plugins fonts-dejavu-core
+
+      - name: Configure on Linux
+        if: runner.os == 'Linux'
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
         run: cmake --build build --parallel 3
