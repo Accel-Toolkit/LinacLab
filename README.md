@@ -133,7 +133,9 @@ ctest --test-dir build --output-on-failure
 open build/LinacLab.app
 ```
 
-[GitHub Actions](https://github.com/Accel-Toolkit/LinacLab/actions/workflows/verify.yml) checks macOS and [Linux source builds](docs/manual/desktop.md#linux), four test suites, the generated Orion examples and the tutorial winner. [Windows build instructions](Windows.md) are included for developers. Windows packaging remains unverified.
+The 0.8.0 application source [passed on macOS and Ubuntu 26.04](https://github.com/Accel-Toolkit/LinacLab/actions/runs/52889611755), including four test suites, regenerated Orion examples and a replay of the tutorial search. The desktop tests ran offscreen. The Mac ZIP is the only prebuilt application supplied. Windows compilation and deployment remain unverified.
+
+[Linux build steps](docs/manual/desktop.md#linux) · [Windows developer instructions](Windows.md) · [Latest CI runs](https://github.com/Accel-Toolkit/LinacLab/actions/workflows/verify.yml)
 
 ## Project resources
 
